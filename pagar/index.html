@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pagamento Pix · Agenda Fácil</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* =====================================================
+   SEUS DADOS DO PIX  (troque só o que está entre aspas)
+   ===================================================== */
+const PIX = {
+  chave:  '79003ffd-7b1a-4abb-b584-bd5b086f3ce5',                 // sua chave Pix (CPF, celular com +55, e-mail ou aleatória)
+  nome:   'Luiz Galvão',         // seu nome como aparece no banco
+  cidade: 'Ponta Grossa'        // sua cidade
+};
+const WHATSAPP = '5542984264786';  // seu WhatsApp para receber o comprovante
+const PLANOS = [
+  {id:'basico',   nome:'Básico',   valor:67.90},
+  {id:'completo', nome:'Completo', valor:137.90},
+  {id:'premium',  nome:'Premium',  valor:242.90}
+];
+/* Link pronto para um cliente (abre já com o valor certo):
+   .../pagar/?plano=completo&cliente=LojARK
+   ou valor livre: .../pagar/?valor=137.90&cliente=LojARK&desc=Site%20LojARK  */
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1f6f3,#0d1512);--ink:light-dark(#0f1f18,#ecf3ef);--soft:light-dark(#4b5d55,#a7b8b0);--line:light-dark(#d6e2dc,#24352d);--green:#0b6e45;--green2:light-dark(#0b6e45,#3ccf8e);--deep:#073b26;--yellow:#ffd23f;--yink:#2a2100;--wa:#25d366;--card:light-dark(#ffffff,#16241e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0}
+h1,h2{font-family:Archivo,Inter,sans-serif;font-weight:900;letter-spacing:-.02em;line-height:1.08;margin:0}
+.nav{background:var(--deep);color:#fff;padding:14px max(16px,env(safe-area-inset-left,0px))}
+.nav a{font-family:Archivo;font-weight:900;font-size:20px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#fff}
+.nav i{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--yellow);color:var(--yink);font-style:normal;font-size:14px}
+main{max-width:520px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:clamp(28px,7vw,38px);margin-bottom:6px}
+.sub{color:var(--soft);margin:0 0 20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:16px}
+.lbl{font-weight:700;font-size:14px;color:var(--soft);margin-bottom:8px}
+.plans{display:grid;gap:8px}
+.plans label{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;font-weight:600}
+.plans input{accent-color:var(--green);width:20px;height:20px;margin:0 8px 0 0}
+.plans label:has(input:checked){border-color:var(--green2);background:light-dark(#eaf6f0,#1b2e26)}
+.plans .v{font-family:Archivo;font-weight:900}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.total strong{font-family:Archivo;font-weight:900;font-size:40px;line-height:1;white-space:nowrap}
+.for{font-weight:600;margin-top:4px}
+.qr{background:#fff;border-radius:14px;padding:14px;width:min(260px,100%);margin:6px auto 14px}
+.qr svg{display:block;width:100%;height:auto}
+input.inp{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:16px Inter,sans-serif;background:var(--bg);color:var(--ink)}
+textarea{width:100%;height:84px;resize:none;border:1px solid var(--line);border-radius:12px;padding:10px;font:13px/1.4 ui-monospace,monospace;background:var(--bg);color:var(--ink);word-break:break-all}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:14px;font:700 17px Inter,sans-serif;text-decoration:none;cursor:pointer;margin-top:10px}
+.btn.y{background:var(--yellow);color:var(--yink)}
+.btn.wa{background:var(--wa);color:#062b14}
+.steps{margin:0;padding-left:20px;color:var(--soft)}
+.steps li{margin-bottom:6px}.steps b{color:var(--ink)}
+.warn{background:var(--yellow);color:var(--yink);border-radius:12px;padding:12px 14px;font-weight:600;margin-bottom:16px}
+.safe{font-size:14px;color:var(--soft);text-align:center}
+</style>
+
+<header class="nav"><a href="../"><i>✓</i>Agenda Fácil</a></header>
+<main>
+  <h1>Pagamento do seu site</h1>
+  <p class="sub">Pague pelo Pix com o QR Code ou com o copia e cola. Depois é só me mandar o comprovante no WhatsApp.</p>
+  <div id="warn"></div>
+
+  <div class="box" id="escolha">
+    <div class="lbl">Escolha o plano</div>
+    <div class="plans" id="plans"></div>
+  </div>
+
+  <div class="box">
+    <div class="lbl">Seu nome ou nome do seu negócio</div>
+    <input id="cli" class="inp" placeholder="Ex.: Barbearia do João" autocomplete="name">
+  </div>
+
+  <div class="box">
+    <div class="total"><span class="lbl" style="margin:0">Valor a pagar</span><strong id="valor">R$ 0,00</strong></div>
+    <div class="for" id="para"></div>
+  </div>
+
+  <div class="box" style="text-align:center">
+    <div class="lbl">Escaneie no app do seu banco</div>
+    <div class="qr" id="qr"></div>
+    <div class="lbl" style="text-align:left">Ou use o Pix copia e cola</div>
+    <textarea id="code" readonly></textarea>
+    <button class="btn y" id="copy">Copiar código Pix</button>
+    <p class="safe" id="quem"></p>
+  </div>
+
+  <div class="box">
+    <div class="lbl">Como pagar</div>
+    <ol class="steps">
+      <li>Toque em <b>Copiar código Pix</b>.</li>
+      <li>Abra o app do seu banco, entre em <b>Pix</b> e depois em <b>Pix copia e cola</b>.</li>
+      <li>Cole o código, confira o valor e o nome e confirme.</li>
+      <li>Toque no botão verde abaixo e mande o <b>comprovante</b>.</li>
+    </ol>
+    <a class="btn wa" id="wa" target="_blank" rel="noopener">Enviar comprovante no WhatsApp</a>
+  </div>
+  <p class="safe">Garantia de 7 dias: se não gostar, devolvo seu dinheiro.</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const q = new URLSearchParams(location.search);
+let cliente = (q.get('cliente') || '').trim();
+const brl = v => 'R$ ' + v.toFixed(2).replace('.', ',');
+const ascii = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase();
+function crc16(s){let c = 0xFFFF; for (let i = 0; i < s.length; i++) {c ^= s.charCodeAt(i) << 8; for (let j = 0; j < 8; j++) c = (c & 0x8000) ? ((c << 1) ^ 0x1021) : (c << 1); c &= 0xFFFF} return c.toString(16).toUpperCase().padStart(4,'0')}
+function pixPayload(valor, txid){
+  const f = (id, v) => id + String(v.length).padStart(2,'0') + v;
+  const p = f('00','01') + f('26', f('00','br.gov.bcb.pix') + f('01', PIX.chave.trim())) + f('52','0000') + f('53','986') + f('54', valor.toFixed(2)) + f('58','BR') + f('59', ascii(PIX.nome).slice(0,25) || 'RECEBEDOR') + f('60', ascii(PIX.cidade).slice(0,15) || 'BRASIL') + f('62', f('05', txid)) + '6304';
+  return p + crc16(p);
+}
+let atual = null;  // {nome, valor}
+const livre = parseFloat(String(q.get('valor') || '').replace(',', '.'));
+if (livre > 0) {
+  atual = {nome: q.get('desc') || 'Site', valor: livre};
+  $('escolha').hidden = true;
+} else {
+  const ini = PLANOS.find(p => p.id === q.get('plano')) || PLANOS[1];
+  $('plans').innerHTML = PLANOS.map(p => `<label><span><input type="radio" name="p" value="${p.id}" ${p===ini?'checked':''}>Plano ${p.nome}</span><span class="v">${brl(p.valor)}</span></label>`).join('');
+  $('plans').onchange = e => {const p = PLANOS.find(x => x.id === e.target.value); atual = {nome: 'Plano ' + p.nome, valor: p.valor}; draw()};
+  atual = {nome: 'Plano ' + ini.nome, valor: ini.valor};
+}
+function draw(){
+  $('valor').textContent = brl(atual.valor);
+  $('para').textContent = atual.nome + (cliente ? ' · ' + cliente : '');
+  if (!PIX.chave.trim()) {$('warn').innerHTML = '<div class="warn">Página em configuração: falta colocar a chave Pix no topo do arquivo.</div>'; $('code').value = ''; $('qr').innerHTML = ''; return}
+  const txid = (ascii(cliente).replace(/ /g,'') || 'SITE').slice(0, 25);
+  const code = pixPayload(atual.valor, txid);
+  $('code').value = code;
+  try {const qr = qrcode(0,'M'); qr.addData(code); qr.make(); $('qr').innerHTML = qr.createSvgTag({cellSize:4, margin:0, scalable:true})} catch(e) {$('qr').innerHTML = '<p style="color:#333">Use o copia e cola abaixo.</p>'}
+  $('quem').textContent = 'Quem recebe: ' + PIX.nome;
+  const msg = `Olá! Paguei ${brl(atual.valor)} no Pix referente a ${atual.nome}${cliente ? ' (' + cliente + ')' : ''}. Segue o comprovante:`;
+  $('wa').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
+}
+$('copy').onclick = async () => {
+  const t = $('code'); if (!t.value) return;
+  try {await navigator.clipboard.writeText(t.value)} catch(e) {t.select(); document.execCommand('copy')}
+  $('copy').textContent = 'Código copiado ✓'; setTimeout(() => $('copy').textContent = 'Copiar código Pix', 2500);
+};
+$('cli').value = cliente;
+$('cli').oninput = e => {cliente = e.target.value.trim(); draw()};
+draw();
+</script>
