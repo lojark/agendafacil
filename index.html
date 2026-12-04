@@ -16,120 +16,218 @@
 <meta property="og:site_name" content="Agenda Fácil">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://lojark.github.io/agendafacil/">
+<meta name="theme-color" content="#0b1f44">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion, friendly and direct, for small business owners
-   IDEA the paper appointment card a barber hands out, turned into a site
-   PICTURE the three demo stores side by side as phones
-   COLOUR white ground, deep green ink fields, yellow accent for prices and CTAs
+/* VOICE friendly and direct, for small business owners
+   COLOUR white ground, deep green fields, yellow accent for prices and CTAs
    TYPE Archivo 900 display + Inter
-   LAYOUT laptop: title left, phones right; phone: title, phones, buttons */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1512);--bg2:light-dark(#f1f6f3,#13201b);--ink:light-dark(#0f1f18,#ecf3ef);--soft:light-dark(#4b5d55,#a7b8b0);--line:light-dark(#d6e2dc,#24352d);--green:#0b6e45;--green2:light-dark(#0b6e45,#3ccf8e);--deep:#073b26;--yellow:#ffd23f;--yink:#2a2100;--wa:#25d366;--card:light-dark(#ffffff,#16241e)}
+   STRUCTURE announcement bar, sticky header, hero with highlighted word, numbers strip,
+   problem vs solution comparison, demos, features with icons, real case, plan chooser,
+   plans, guarantees, steps, FAQ, final CTA */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0f1c);--bg2:light-dark(#f2f5fb,#111a2e);--ink:light-dark(#0b1630,#eef2fa);--soft:light-dark(#4a5670,#a9b4cc);--line:light-dark(#d9e1f0,#22304d);--green:#1e40af;--green2:light-dark(#1e40af,#7aa2ff);--tint:light-dark(#e6edfb,#16223f);--deep:#0b1f44;--deep2:#102a5a;--yellow:#ffffff;--yink:#0b1f44;--wa:#25d366;--card:light-dark(#ffffff,#111a2e);--shadow:light-dark(0 1px 2px rgba(11,31,68,.06),0 1px 2px rgba(0,0,0,.3)),light-dark(0 10px 30px rgba(11,31,68,.09),0 10px 30px rgba(0,0,0,.35));--red:light-dark(#c0392b,#ff7a6b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-weight:900;letter-spacing:-.02em;line-height:1.05;margin:0}
 a{color:inherit}
-.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .in{max-width:1180px;margin:0 auto}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px;background:var(--deep);color:#fff}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green2);margin-bottom:12px}
+.eyebrow::before{content:"";width:22px;height:3px;border-radius:2px;background:currentColor}
+.mark{background:linear-gradient(transparent 62%,rgba(30,64,175,.18) 62%);padding:0 .08em}
+
+/* announcement bar */
+.bar{display:block;background:#fff;color:var(--deep);border-bottom:1px solid #d9e1f0;text-align:center;font-size:14px;font-weight:600;padding:9px 16px;text-decoration:none}
+.bar b{font-weight:800}.bar u{text-underline-offset:3px;white-space:nowrap}
+
+/* header */
+.nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;background:rgba(11,31,68,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
 .brand{font-family:Archivo;font-weight:900;font-size:21px;display:flex;align-items:center;gap:8px;text-decoration:none}
 .brand i{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--yellow);color:var(--yink);font-style:normal;font-size:15px}
-.nav nav{display:flex;gap:18px;font-size:15px}.nav nav a{text-decoration:none;opacity:.85}
-.hero{background:var(--deep);color:#fff;padding-top:24px}
-.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
-.promo{display:inline-block;background:var(--yellow);color:var(--yink);font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px}
-.hero h1{font-size:clamp(36px,5.2vw,62px);margin:16px 0 14px}
-.hero p{font-size:18px;color:#cfe5da;margin:0 0 24px;max-width:31em}
+.nav nav{display:flex;align-items:center;gap:22px;font-size:15px}.nav nav a{text-decoration:none;opacity:.85}.nav nav a:hover{opacity:1}
+.nav .mini{opacity:1;background:var(--yellow);color:var(--yink);font-weight:700;padding:8px 14px;border-radius:10px;font-size:14px;text-decoration:none;white-space:nowrap}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(900px 500px at 85% 20%,#1a3a7a 0%,transparent 60%),radial-gradient(700px 400px at 0% 100%,#102a5a 0%,transparent 60%),var(--deep);color:#fff;padding-top:clamp(32px,5vw,64px);overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center}
+.hero .eyebrow{color:var(--yellow)}
+.hero h1{font-size:clamp(38px,5.4vw,66px);margin:0 0 16px}
+.hero h1 em{font-style:normal;color:var(--deep);background:#fff;padding:0 .14em;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero p.lead{font-size:18px;color:#d3def5;margin:0 0 26px;max-width:31em}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:12px;font-weight:700;font-size:17px;text-decoration:none}
-.cta.y{background:var(--yellow);color:var(--yink)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 24px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.cta:active{transform:scale(.98)}
+.cta.y{background:var(--yellow);color:var(--yink);box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .cta.o{border:1.5px solid rgba(255,255,255,.4);color:#fff}
-.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:14px;color:#cfe5da}
-.trust b{color:#fff}
-.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end}
-.ph{display:block;border-radius:26px;padding:6px;background:#000;box-shadow:0 0 0 1.5px #2b5a45;text-decoration:none}
-.ph img{display:block;width:100%;aspect-ratio:390/780;object-fit:cover;border-radius:20px}
-.ph:nth-child(2){transform:translateY(-24px)}
+.cta.g{background:var(--green);color:#fff}
+.trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.trust span{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#e8eefb;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:6px 12px;border-radius:999px}
+.trust svg{width:16px;height:16px;color:var(--yellow)}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;padding-bottom:8px}
+.ph{display:block;border-radius:28px;padding:6px;background:#000;box-shadow:0 0 0 1.5px #2c4a85,0 24px 50px rgba(0,0,0,.45);text-decoration:none;transition:transform .2s}
+.ph img{display:block;width:100%;aspect-ratio:390/780;object-fit:cover;border-radius:22px}
+.ph:nth-child(2){transform:translateY(-28px)}
 .ph span{display:block;text-align:center;color:#fff;font-size:13px;font-weight:600;padding:7px 0 2px}
-.sec-h{font-size:clamp(28px,3.8vw,42px);margin-bottom:10px}
-.sub{color:var(--soft);margin:0 0 26px;max-width:40em;font-size:17px}
-.pain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.pain div{background:var(--bg2);border-radius:16px;padding:18px 20px}
-.pain b{display:block;font-size:17px;margin-bottom:4px}
-.pain span{color:var(--soft);font-size:15px}
+
+/* numbers strip */
+.nums{background:var(--deep2);color:#fff;padding-block:22px}
+.nums .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.nums div{text-align:center}
+.nums b{display:block;font-family:Archivo;font-weight:900;font-size:clamp(26px,3.4vw,38px);line-height:1;color:var(--yellow)}
+.nums span{font-size:14px;color:#d3def5}
+
+/* section heads */
+.sec-h{font-size:clamp(28px,3.8vw,44px);margin-bottom:12px}
+.sub{color:var(--soft);margin:0 0 30px;max-width:40em;font-size:17px}
+.center{text-align:center}.center .sub{margin-inline:auto}
+.more{margin-top:28px}
+
+/* comparison */
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.vs > div{border-radius:20px;padding:24px}
+.vs .old{background:var(--bg2);border:1px solid var(--line)}
+.vs .new{background:var(--deep);color:#fff;box-shadow:var(--shadow)}
+.vs h3{font-size:22px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.vs ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.vs li{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.vs li svg{width:22px;height:22px;margin-top:1px}
+.vs .old li svg{color:var(--red)}
+.vs .new li svg{color:var(--yellow)}
+.vs .old li{color:var(--soft)}
+
+/* demos */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;color:var(--soft)}
 .demos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.demo{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.demo{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow);transition:transform .2s}
 .demo img{width:100%;border-radius:12px;aspect-ratio:390/780;object-fit:cover;object-position:top;border:1px solid var(--line)}
-.demo h3{font-size:22px;margin:4px 0 6px}
-.demo p{margin:0 0 12px;color:var(--soft);font-size:15px}
-.demo a{display:inline-flex;min-height:44px;align-items:center;padding:0 16px;border-radius:10px;background:var(--green);color:#fff;font-weight:700;text-decoration:none;font-size:15px}
-.also{margin:18px 0 0;color:var(--soft)}
-.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.feat{border-top:3px solid var(--green2);padding-top:12px}
-.feat b{display:block;font-size:17px}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--green2);background:var(--tint);padding:3px 9px;border-radius:999px}
+.demo h3{font-size:22px;margin:8px 0 6px}
+.demo p{margin:0 0 14px;color:var(--soft);font-size:15px}
+.demo a{display:inline-flex;gap:6px;min-height:44px;align-items:center;padding:0 16px;border-radius:10px;background:var(--green);color:#fff;font-weight:700;text-decoration:none;font-size:15px}
+
+/* features */
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.ic{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--tint);color:var(--green2);margin-bottom:14px}
+.feat b{display:block;font-size:17px;margin-bottom:4px}
 .feat span{color:var(--soft);font-size:15px}
-.real{background:var(--bg2)}
-.real .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
-.real blockquote{margin:0;font-family:Archivo;font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.2}
+
+/* real case */
+.real .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,4vw,44px);box-shadow:var(--shadow)}
 .real p{color:var(--soft)}
-.real a.lk{font-weight:700;color:var(--green2)}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
-.plan{display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:20px;padding:22px;background:var(--card)}
-.plan.best{border:2.5px solid var(--green2);position:relative}
-.flag{position:absolute;top:-14px;left:20px;background:var(--yellow);color:var(--yink);font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px}
+.real .lk{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--green2);text-decoration:none}
+.real blockquote{margin:0;font-family:Archivo;font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.2;padding-left:20px;border-left:5px solid var(--green)}
+.real ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px;font-size:15px}
+.real li{display:flex;gap:8px;align-items:center}.real li svg{width:18px;height:18px;color:var(--green2)}
+
+/* plan chooser + plans */
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+.pick button{font:inherit;font-size:15px;font-weight:600;cursor:pointer;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px}
+.pick button.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.pick small{display:block;width:100%;color:var(--soft);font-size:14px;margin-bottom:2px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.plan{display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:22px;padding:26px 22px 22px;background:var(--card);box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s;position:relative}
+.plan.best{border:2.5px solid var(--green2)}
+.plan.hl{border-color:var(--green);box-shadow:0 0 0 4px rgba(30,64,175,.3),var(--shadow);transform:translateY(-4px)}
+.flag{position:absolute;top:-14px;left:20px;background:var(--green);color:#fff;font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px}
 .plan h3{font-size:26px}
-.when{font-size:14px;font-weight:600;color:var(--green2);margin-top:2px}
-.price{margin:14px 0}
+.when{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--green2);margin-top:4px}
+.when svg{width:16px;height:16px}
+.price{margin:16px 0;padding:14px 0;border-block:1px dashed var(--line)}
 .price s{display:block;color:var(--soft);font-size:15px}
-.price strong{font-family:Archivo;font-weight:900;font-size:44px;line-height:1;white-space:nowrap}
+.price strong{font-family:Archivo;font-weight:900;font-size:46px;line-height:1;white-space:nowrap}
 .price small{font-size:.5em}
-.plan ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:6px;font-size:15px;flex:1}
-.plan li{padding-left:24px;position:relative}
-.plan li::before{content:"✓";position:absolute;left:0;color:var(--green2);font-weight:800}
+.price em{display:inline-block;margin-left:8px;font-style:normal;font-size:13px;font-weight:700;color:#fff;background:#c8102e;padding:2px 8px;border-radius:6px;vertical-align:middle}
+.plan ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px;font-size:15px;flex:1;align-content:start}
+.plan li{padding-left:26px;position:relative}
+.plan li::before{content:"✓";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--tint);color:var(--green2);font-weight:800;font-size:11px;display:grid;place-items:center;margin-top:2px}
 .plan .cta{background:var(--green);color:#fff;font-size:16px}
-.pixlink{display:block;text-align:center;margin-top:10px;font-weight:700;font-size:15px;color:var(--green2)}
-.plan.best .cta{background:var(--yellow);color:var(--yink)}
-.extras{color:var(--soft);font-size:15px;margin:18px 0 0}
+.plan.best .cta{background:var(--deep);color:#fff}
+.pixlink{display:block;text-align:center;margin-top:12px;font-weight:700;font-size:15px;color:var(--green2)}
+.extras{color:var(--soft);font-size:15px;margin:22px 0 0}
+
+/* guarantees */
 .safe{background:var(--green);color:#fff}
-.safe .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.safe .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.safe .in > div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:22px}
 .safe b{display:block;font-family:Archivo;font-weight:900;font-size:clamp(30px,3.6vw,44px);line-height:1;color:var(--yellow)}
 .safe h3{font-size:20px;margin:8px 0 4px}
-.safe p{margin:0;color:#d6efe3;font-size:15px}
-.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
-.steps li{counter-increment:s;color:var(--soft);font-size:15px}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--deep);color:var(--yellow);font-weight:800;margin-bottom:10px}
-.steps b{display:block;color:var(--ink);font-size:17px}
-.faq details,.faq .sub{max-width:820px}
-details{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-weight:700;font-size:17px}
+.safe p{margin:0;color:#dbe5f8;font-size:15px}
+
+/* steps */
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:s;position:relative}
+.steps li{counter-increment:s;color:var(--soft);font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--deep);color:var(--yellow);font-weight:800;margin-bottom:12px}
+.steps b{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
+
+/* faq */
+.faq .wrap{max-width:820px;margin:0 auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:0 18px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;font-weight:700;font-size:17px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:24px;line-height:1;color:var(--green2);transition:transform .2s}
+summary::after{content:"+";flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--tint);font-size:20px;line-height:1;color:var(--green2);transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
-details p{margin:0 0 18px;color:var(--soft)}
-.final{background:var(--deep);color:#fff;text-align:center}
-.final p{color:#cfe5da}
+details p{margin:0 0 16px;color:var(--soft)}
+
+/* final */
+.final{background:radial-gradient(700px 360px at 50% 0%,#1a3a7a 0%,transparent 70%),var(--deep);color:#fff;text-align:center}
+.final .eyebrow{color:var(--yellow)}
+.final p{color:#d3def5}
 .final .btns{justify-content:center}
 footer{padding-block:22px 96px;color:var(--soft);font-size:14px;text-align:center;padding-inline:16px}
-.float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;background:var(--wa);color:#062b14;font-weight:800;text-decoration:none;border-radius:999px;padding:12px 18px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:8px;background:var(--wa);color:#062b14;font-weight:800;text-decoration:none;border-radius:999px;padding:12px 18px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .float svg{width:22px;height:22px}
-@media(max-width:900px){.hero .in,.real .in{grid-template-columns:1fr}.demos,.plans{grid-template-columns:1fr}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:1fr 1fr}.nav nav{display:none}}
-@media(max-width:600px){.pain,.safe .in{grid-template-columns:1fr}.cta{flex:1 1 100%}.phones{gap:8px}.ph{border-radius:18px;padding:4px}.ph img{border-radius:14px}.demo{grid-template-columns:96px minmax(0,1fr)}.steps{grid-template-columns:1fr}.plan.best{margin-top:8px}}
+
+/* gentle reveal, only when JS is on and motion is allowed */
+@media (prefers-reduced-motion:no-preference){
+  .js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .js .rv.vis{opacity:1;transform:none}
+  @media (hover:hover){.demo:hover,.ph:hover{transform:translateY(-4px)}.ph:nth-child(2):hover{transform:translateY(-32px)}}
+}
+
+@media(max-width:900px){.hero .in,.real .in{grid-template-columns:1fr}.demos,.plans,.vs{grid-template-columns:1fr}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:1fr 1fr}.nav nav a:not(.mini){display:none}.nums .in{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}}
+@media(max-width:600px){.safe .in,.feats{grid-template-columns:1fr}.feat{display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 14px;padding:16px}.feat .ic{grid-row:span 2;margin:0}.cta{flex:1 1 100%}.phones{gap:8px}.ph{border-radius:18px;padding:4px}.ph img{border-radius:14px}.ph:nth-child(2){transform:translateY(-16px)}.demo{grid-template-columns:96px minmax(0,1fr);gap:14px}.steps{grid-template-columns:1fr}.plan.best{margin-top:8px}.brand{font-size:19px}}
 </style>
 
-<header class="nav band"><a class="brand" href="#"><i>✓</i>Agenda Fácil</a><nav><a href="#demos">Demos</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a><a href="pagar/">Pagar</a></nav></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-pix" viewBox="0 0 24 24"><path d="M12 2.5 21.5 12 12 21.5 2.5 12z"/><path d="m8 12 4-4 4 4-4 4z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8 14h2M14 14h2M8 17.5h2"/></symbol>
+  <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="m8.5 12 2.5 2.5 4.5-4.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v3.5M8 21h8M9.5 21l.5-3.5h4l.5 3.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 4 5.5v6c0 4.7 3.4 8.6 8 10 4.6-1.4 8-5.3 8-10v-6z"/><path d="m8.5 12 2.5 2.5 4.5-4.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<a class="bar" href="#planos"><b>Promoção de final de ano:</b> 30% OFF em todos os planos · <u>ver preços</u></a>
+
+<header class="nav band"><a class="brand" href="#"><i>✓</i>Agenda Fácil</a><nav><a href="#demos">Demos</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a><a href="pagar/">Pagar</a><a class="mini js-wa">Quero o meu</a></nav></header>
 
 <section class="hero band"><div class="in">
   <div>
-    <span class="promo">Promoção de final de ano: 30% OFF</span>
-    <h1>Seu cliente marca o horário e paga no Pix sozinho</h1>
-    <p>Um site para o seu negócio com seus serviços, sua agenda de horários livres e Pix com um clique. Funciona 24 horas, até enquanto você atende.</p>
+    <span class="eyebrow">Site com agenda e Pix</span>
+    <h1>Seu cliente marca o horário e <em>paga no Pix</em> sozinho</h1>
+    <p class="lead">Um site para o seu negócio com seus serviços, sua agenda de horários livres e Pix com um clique. Funciona 24 horas, até enquanto você atende.</p>
     <div class="btns">
-      <a class="cta y js-wa">Quero o meu site</a>
+      <a class="cta y js-wa">Quero o meu site <svg class="i"><use href="#i-arrow"/></svg></a>
       <a class="cta o" href="#demos">Testar as demos</a>
     </div>
-    <div class="trust"><span><b>Sem mensalidade</b> de site</span><span><b>Garantia</b> de 7 dias</span><span>No ar em <b>24h a 3 dias</b></span></div>
+    <div class="trust">
+      <span><svg class="i"><use href="#i-check"/></svg>Sem mensalidade</span>
+      <span><svg class="i"><use href="#i-shield"/></svg>Garantia de 7 dias</span>
+      <span><svg class="i"><use href="#i-clock"/></svg>No ar em 24h a 3 dias</span>
+    </div>
   </div>
   <div class="phones">
     <a class="ph" href="demo/barbearia/index.html"><img src="img/barbearia-a.webp" alt="Demo de barbearia"><span>Barbearia</span></a>
@@ -138,72 +236,116 @@ footer{padding-block:22px 96px;color:var(--soft);font-size:14px;text-align:cente
   </div>
 </div></section>
 
+<section class="nums band"><div class="in">
+  <div><b>R$ 0</b><span>de mensalidade</span></div>
+  <div><b>24h</b><span>para o Básico ficar pronto</span></div>
+  <div><b>1 min</b><span>para o cliente marcar e pagar</span></div>
+  <div><b>0%</b><span>de taxa por venda no Pix</span></div>
+</div></section>
+
 <section class="band"><div class="in">
-  <h2 class="sec-h">Chega de marcar horário no WhatsApp o dia todo</h2>
-  <p class="sub">Com o site, o cliente resolve tudo sozinho e você só confirma.</p>
-  <div class="pain">
-    <div><b>Sem ficar respondendo "tem horário?"</b><span>O cliente vê só os horários livres e escolhe o dele.</span></div>
-    <div><b>Sem horário marcado em cima de outro</b><span>Horário reservado some da agenda na hora, para todo mundo.</span></div>
-    <div><b>Sem cliente que marca e não aparece</b><span>Ele paga no Pix ao marcar, então o horário vale de verdade.</span></div>
+  <div class="center rv">
+    <span class="eyebrow">Antes e depois</span>
+    <h2 class="sec-h">Chega de marcar horário <span class="mark">no WhatsApp</span> o dia todo</h2>
+    <p class="sub">Com o site, o cliente resolve tudo sozinho e você só confirma.</p>
+  </div>
+  <div class="vs rv">
+    <div class="old"><h3>Marcando na mão</h3><ul>
+      <li><svg class="i"><use href="#i-x"/></svg>Responder "tem horário?" o dia inteiro</li>
+      <li><svg class="i"><use href="#i-x"/></svg>Dois clientes marcados no mesmo horário</li>
+      <li><svg class="i"><use href="#i-x"/></svg>Cliente que marca e não aparece</li>
+      <li><svg class="i"><use href="#i-x"/></svg>Perder cliente que chamou de madrugada</li>
+      <li><svg class="i"><use href="#i-x"/></svg>Anotações espalhadas no caderno e no celular</li>
+    </ul></div>
+    <div class="new"><h3>Com a Agenda Fácil</h3><ul>
+      <li><svg class="i"><use href="#i-check"/></svg>O cliente vê só os horários livres e escolhe</li>
+      <li><svg class="i"><use href="#i-check"/></svg>Horário reservado some da agenda na hora</li>
+      <li><svg class="i"><use href="#i-check"/></svg>Ele paga no Pix ao marcar, então o horário vale</li>
+      <li><svg class="i"><use href="#i-check"/></svg>Seu site agenda 24 horas, até domingo</li>
+      <li><svg class="i"><use href="#i-check"/></svg>Tudo organizado numa planilha no seu celular</li>
+    </ul></div>
   </div>
 </div></section>
 
 <section class="band" id="demos" style="background:var(--bg2)"><div class="in">
-  <h2 class="sec-h">Teste como se fosse o seu cliente</h2>
-  <p class="sub">São lojas de demonstração com nomes inventados. Escolha um serviço, um horário e veja o Pix aparecer. Nada é cobrado.</p>
-  <div class="demos">
-    <div class="demo"><img src="img/barbearia-b.webp" alt="Agenda da barbearia" loading="lazy"><div><h3>Barbearia</h3><p>Corte, barba e combos. O cliente escolhe até o barbeiro.</p><a href="demo/barbearia/index.html">Abrir demo</a></div></div>
-    <div class="demo"><img src="img/manicure-b.webp" alt="Agenda do studio de unhas" loading="lazy"><div><h3>Manicure e unhas</h3><p>Mão, pé, gel e alongamento, com a profissional que ela preferir.</p><a href="demo/manicure/index.html">Abrir demo</a></div></div>
-    <div class="demo"><img src="img/lanchonete-b.webp" alt="Pedido da lanchonete" loading="lazy"><div><h3>Lanchonete</h3><p>Pedido com hora de retirada ou entrega, pago antes de sair da chapa.</p><a href="demo/lanchonete/index.html">Abrir demo</a></div></div>
-    <div class="demo"><img src="img/jogos-b.webp" alt="Loja de servidor de jogo" loading="lazy"><div><h3>Loja de servidor de jogo</h3><p>VIP, kits e moedas. O jogador põe o nick, paga no Pix e escolhe a hora da entrega.</p><a href="demo/jogos/index.html">Abrir demo</a></div></div>
+  <div class="rv">
+    <span class="eyebrow">Demonstrações</span>
+    <h2 class="sec-h">Teste como se fosse o seu cliente</h2>
+    <p class="sub">São lojas de demonstração com nomes inventados. Escolha um serviço, um horário e veja o Pix aparecer. Nada é cobrado.</p>
   </div>
-  <p class="also">Serve também para salão, estética, sobrancelha, pet shop, aulas, lava-jato, doceria e qualquer negócio que trabalha com horário.</p>
+  <div class="demos">
+    <div class="demo rv"><img src="img/barbearia-b.webp" alt="Agenda da barbearia" loading="lazy"><div><span class="tag">Agenda</span><h3>Barbearia</h3><p>Corte, barba e combos. O cliente escolhe até o barbeiro.</p><a href="demo/barbearia/index.html">Abrir demo <svg class="i" style="width:18px;height:18px"><use href="#i-arrow"/></svg></a></div></div>
+    <div class="demo rv"><img src="img/manicure-b.webp" alt="Agenda do studio de unhas" loading="lazy"><div><span class="tag">Agenda</span><h3>Manicure e unhas</h3><p>Mão, pé, gel e alongamento, com a profissional que ela preferir.</p><a href="demo/manicure/index.html">Abrir demo <svg class="i" style="width:18px;height:18px"><use href="#i-arrow"/></svg></a></div></div>
+    <div class="demo rv"><img src="img/lanchonete-b.webp" alt="Pedido da lanchonete" loading="lazy"><div><span class="tag">Pedidos</span><h3>Lanchonete</h3><p>Pedido com hora de retirada ou entrega, pago antes de sair da chapa.</p><a href="demo/lanchonete/index.html">Abrir demo <svg class="i" style="width:18px;height:18px"><use href="#i-arrow"/></svg></a></div></div>
+    <div class="demo rv"><img src="img/jogos-b.webp" alt="Loja de servidor de jogo" loading="lazy"><div><span class="tag">Loja</span><h3>Loja de servidor de jogo</h3><p>VIP, kits e moedas. O jogador põe o nick, paga no Pix e escolhe a hora da entrega.</p><a href="demo/jogos/index.html">Abrir demo <svg class="i" style="width:18px;height:18px"><use href="#i-arrow"/></svg></a></div></div>
+  </div>
+  <p class="sub more" style="margin-bottom:10px">Serve também para:</p>
+  <div class="chips"><span>Salão</span><span>Estética</span><span>Sobrancelha</span><span>Pet shop</span><span>Aulas</span><span>Lava-jato</span><span>Doceria</span><span>Tatuagem</span><span>Qualquer negócio com horário</span></div>
 </div></section>
 
 <section class="band"><div class="in">
-  <h2 class="sec-h">O que vem no seu site</h2>
-  <p class="sub">Com o seu nome, suas cores, seus serviços e seus preços.</p>
-  <div class="feats">
-    <div class="feat"><b>Pix com um clique</b><span>QR Code e copia e cola com o valor certo. O dinheiro cai direto na sua conta.</span></div>
-    <div class="feat"><b>Agenda de horários</b><span>Você define dias e horários. O cliente só vê o que está livre.</span></div>
-    <div class="feat"><b>Pedidos na sua planilha</b><span>Cada agendamento cai numa planilha Google que você abre no celular.</span></div>
-    <div class="feat"><b>Comprovante no WhatsApp</b><span>O cliente manda o comprovante para você com um toque.</span></div>
-    <div class="feat"><b>Bloquear horários</b><span>Vai sair mais cedo? Fecha o horário ou o dia inteiro na planilha.</span></div>
-    <div class="feat"><b>Clientes do mês</b><span>Ranking de quem mais volta, com prêmio para o primeiro lugar.</span></div>
-    <div class="feat"><b>Feito para celular</b><span>Abre rápido no celular do cliente. Não precisa baixar aplicativo.</span></div>
-    <div class="feat"><b>Link para divulgar</b><span>Coloque na bio do Instagram, no status e no Google.</span></div>
+  <div class="rv">
+    <span class="eyebrow">Recursos</span>
+    <h2 class="sec-h">O que vem no seu site</h2>
+    <p class="sub">Com o seu nome, suas cores, seus serviços e seus preços.</p>
   </div>
+  <div class="feats">
+    <div class="feat rv"><div class="ic"><svg class="i"><use href="#i-pix"/></svg></div><b>Pix com um clique</b><span>QR Code e copia e cola com o valor certo. O dinheiro cai direto na sua conta.</span></div>
+    <div class="feat rv"><div class="ic"><svg class="i"><use href="#i-cal"/></svg></div><b>Agenda de horários</b><span>Você define dias e horários. O cliente só vê o que está livre.</span></div>
+    <div class="feat rv"><div class="ic"><svg class="i"><use href="#i-sheet"/></svg></div><b>Pedidos na sua planilha</b><span>Cada agendamento cai numa planilha Google que você abre no celular.</span></div>
+    <div class="feat rv"><div class="ic"><svg class="i"><use href="#i-chat"/></svg></div><b>Comprovante no WhatsApp</b><span>O cliente manda o comprovante para você com um toque.</span></div>
+    <div class="feat rv"><div class="ic"><svg class="i"><use href="#i-lock"/></svg></div><b>Bloquear horários</b><span>Vai sair mais cedo? Fecha o horário ou o dia inteiro na planilha.</span></div>
+    <div class="feat rv"><div class="ic"><svg class="i"><use href="#i-trophy"/></svg></div><b>Clientes do mês</b><span>Ranking de quem mais volta, com prêmio para o primeiro lugar.</span></div>
+    <div class="feat rv"><div class="ic"><svg class="i"><use href="#i-phone"/></svg></div><b>Feito para celular</b><span>Abre rápido no celular do cliente. Não precisa baixar aplicativo.</span></div>
+    <div class="feat rv"><div class="ic"><svg class="i"><use href="#i-link"/></svg></div><b>Link para divulgar</b><span>Coloque na bio do Instagram, no status e no Google.</span></div>
+  </div>
+  <div class="btns more rv"><a class="cta g js-wa">Quero um site assim <svg class="i"><use href="#i-arrow"/></svg></a></div>
 </div></section>
 
-<section class="band real"><div class="in">
+<section class="band real" style="padding-top:0"><div class="in rv">
   <div>
+    <span class="eyebrow">Caso real</span>
     <h2 class="sec-h">Primeiro cliente: no ar e vendendo</h2>
-    <p>O primeiro site que eu entreguei foi a LojARK, a loja de um servidor de jogo. O dono vende os itens, os clientes agendam a entrega e pagam no Pix sozinhos, com ranking mensal de compradores.</p>
-    <p><a class="lk" href="https://lojark.github.io/">Ver a LojARK funcionando →</a></p>
+    <p>O primeiro site que eu entreguei foi a LojARK, a loja de um servidor de jogo. Os clientes escolhem os itens, agendam a entrega e pagam no Pix sozinhos.</p>
+    <ul>
+      <li><svg class="i"><use href="#i-check"/></svg>Pagamento no Pix sem intermediário</li>
+      <li><svg class="i"><use href="#i-check"/></svg>Entrega com horário marcado</li>
+      <li><svg class="i"><use href="#i-check"/></svg>Ranking mensal de compradores</li>
+    </ul>
+    <p style="margin-top:18px"><a class="lk" href="https://lojark.github.io/">Ver a LojARK funcionando <svg class="i" style="width:18px;height:18px"><use href="#i-arrow"/></svg></a></p>
   </div>
   <blockquote>A mesma estrutura, agora com a cara do seu negócio.</blockquote>
 </div></section>
 
-<section class="band" id="planos"><div class="in">
-  <h2 class="sec-h">Escolha o seu plano</h2>
-  <p class="sub">Você paga uma vez só. Hospedagem grátis, sem mensalidade.</p>
+<section class="band" id="planos" style="background:var(--bg2)"><div class="in">
+  <div class="rv">
+    <span class="eyebrow">Planos e preços</span>
+    <h2 class="sec-h">Escolha o seu plano</h2>
+    <p class="sub">Você paga uma vez só. Hospedagem grátis, sem mensalidade.</p>
+  </div>
+  <div class="pick rv" role="group" aria-label="Qual plano é para mim">
+    <small>Não sabe qual escolher? Toque no que você precisa:</small>
+    <button type="button" data-for="basico">Só vender com Pix</button>
+    <button type="button" data-for="completo">Agenda de horários</button>
+    <button type="button" data-for="premium">Agenda + ranking e suporte</button>
+  </div>
   <div class="plans">
-    <div class="plan">
-      <h3>Básico</h3><div class="when">Pronto em até 24h</div>
-      <div class="price"><s>de R$ 97</s><strong>R$ 67<small>,90</small></strong></div>
+    <div class="plan" id="p-basico">
+      <h3>Básico</h3><div class="when"><svg class="i"><use href="#i-clock"/></svg>Pronto em até 24h</div>
+      <div class="price"><s>de R$ 97</s><strong>R$ 67<small>,90</small></strong><em>-30%</em></div>
       <ul><li>Catálogo com seus serviços e preços</li><li>Carrinho e Pix com um clique</li><li>Botão do WhatsApp</li><li>Eu monto com o seu nome e suas cores</li></ul>
       <a class="cta js-wa" data-plano="Básico">Quero o Básico</a><a class="pixlink" href="pagar/?plano=basico">Já combinei, pagar no Pix</a>
     </div>
-    <div class="plan best">
+    <div class="plan best" id="p-completo">
       <span class="flag">Mais escolhido</span>
-      <h3>Completo</h3><div class="when">Pronto em até 48h</div>
-      <div class="price"><s>de R$ 197</s><strong>R$ 137<small>,90</small></strong></div>
+      <h3>Completo</h3><div class="when"><svg class="i"><use href="#i-clock"/></svg>Pronto em até 48h</div>
+      <div class="price"><s>de R$ 197</s><strong>R$ 137<small>,90</small></strong><em>-30%</em></div>
       <ul><li>Tudo do Básico</li><li>Agenda de horários livres</li><li>Planilha de pedidos no seu Google</li><li>Bloqueio de horários e dias</li><li>Com sua logo</li></ul>
       <a class="cta js-wa" data-plano="Completo">Quero o Completo</a><a class="pixlink" href="pagar/?plano=completo">Já combinei, pagar no Pix</a>
     </div>
-    <div class="plan">
-      <h3>Premium</h3><div class="when">Pronto em até 3 dias</div>
-      <div class="price"><s>de R$ 347</s><strong>R$ 242<small>,90</small></strong></div>
+    <div class="plan" id="p-premium">
+      <h3>Premium</h3><div class="when"><svg class="i"><use href="#i-clock"/></svg>Pronto em até 3 dias</div>
+      <div class="price"><s>de R$ 347</s><strong>R$ 242<small>,90</small></strong><em>-30%</em></div>
       <ul><li>Tudo do Completo</li><li>Ranking de clientes do mês</li><li>Versão em inglês</li><li>30 dias de suporte</li></ul>
       <a class="cta js-wa" data-plano="Premium">Quero o Premium</a><a class="pixlink" href="pagar/?plano=premium">Já combinei, pagar no Pix</a>
     </div>
@@ -212,26 +354,32 @@ footer{padding-block:22px 96px;color:var(--soft);font-size:14px;text-align:cente
 </div></section>
 
 <section class="band safe"><div class="in">
-  <div><b>7 dias</b><h3>Garantia de devolução</h3><p>Se o site não ficar como combinado, você recebe seu dinheiro de volta em até 7 dias.</p></div>
-  <div><b>2 ajustes</b><h3>Grátis depois da entrega</h3><p>Quer trocar um preço, um horário ou uma foto? Os 2 primeiros ajustes são por minha conta.</p></div>
-  <div><b>R$ 0</b><h3>De mensalidade</h3><p>O site fica no ar de graça. Você não paga hospedagem todo mês.</p></div>
+  <div class="rv"><b>7 dias</b><h3>Garantia de devolução</h3><p>Se o site não ficar como combinado, você recebe seu dinheiro de volta em até 7 dias.</p></div>
+  <div class="rv"><b>2 ajustes</b><h3>Grátis depois da entrega</h3><p>Quer trocar um preço, um horário ou uma foto? Os 2 primeiros ajustes são por minha conta.</p></div>
+  <div class="rv"><b>R$ 0</b><h3>De mensalidade</h3><p>O site fica no ar de graça. Você não paga hospedagem todo mês.</p></div>
 </div></section>
 
 <section class="band"><div class="in">
-  <h2 class="sec-h">Como funciona</h2>
-  <p class="sub">Tudo pelo WhatsApp, sem complicação.</p>
+  <div class="rv">
+    <span class="eyebrow">Passo a passo</span>
+    <h2 class="sec-h">Como funciona</h2>
+    <p class="sub">Tudo pelo WhatsApp, sem complicação.</p>
+  </div>
   <ol class="steps">
-    <li><b>Chame no WhatsApp</b>Conte o que você faz e qual plano quer.</li>
-    <li><b>Pague no Pix</b>O pagamento é feito antes, com garantia de 7 dias, na <a href="pagar/">página de pagamento</a>.</li>
-    <li><b>Mande seus dados</b>Serviços, preços, horários, logo e chave Pix.</li>
-    <li><b>Receba seu link</b>Em até 24h, 48h ou 3 dias, conforme o plano.</li>
-    <li><b>Peça ajustes</b>Os 2 primeiros são grátis. Depois é só divulgar.</li>
+    <li class="rv"><b>Chame no WhatsApp</b>Conte o que você faz e qual plano quer.</li>
+    <li class="rv"><b>Pague no Pix</b>O pagamento é feito antes, com garantia de 7 dias, na <a href="pagar/">página de pagamento</a>.</li>
+    <li class="rv"><b>Mande seus dados</b>Serviços, preços, horários, logo e chave Pix.</li>
+    <li class="rv"><b>Receba seu link</b>Em até 24h, 48h ou 3 dias, conforme o plano.</li>
+    <li class="rv"><b>Peça ajustes</b>Os 2 primeiros são grátis. Depois é só divulgar.</li>
   </ol>
 </div></section>
 
-<section class="band" id="duvidas" style="background:var(--bg2)"><div class="in faq">
-  <h2 class="sec-h">Perguntas frequentes</h2>
-  <p class="sub">Toque na pergunta para ver a resposta.</p>
+<section class="band" id="duvidas" style="background:var(--bg2)"><div class="in faq"><div class="wrap">
+  <div class="center rv">
+    <span class="eyebrow">Dúvidas</span>
+    <h2 class="sec-h">Perguntas frequentes</h2>
+    <p class="sub">Toque na pergunta para ver a resposta.</p>
+  </div>
   <details><summary>Tem mensalidade?</summary><p>Não. Você paga uma vez só. O site fica hospedado de graça. Só existe custo mensal se você quiser contratar o suporte mensal, que é opcional.</p></details>
   <details><summary>Onde o meu site fica? O que é o GitHub?</summary><p>Seu site fica no GitHub, um serviço da Microsoft usado por milhões de empresas para guardar e publicar sites. Ele mantém o site no ar 24 horas, é seguro e é gratuito. Você não precisa mexer nele: eu cuido da parte técnica e você só usa o link e a planilha.</p></details>
   <details><summary>Como eu recebo os pagamentos?</summary><p>Pelo Pix, direto na sua conta, com a sua chave. Não tem intermediário nem taxa por venda. O cliente paga pelo QR Code ou copia e cola, manda o comprovante no seu WhatsApp e você confirma no app do banco.</p></details>
@@ -242,12 +390,13 @@ footer{padding-block:22px 96px;color:var(--soft);font-size:14px;text-align:cente
   <details><summary>Por que o pagamento é antes?</summary><p>Porque eu começo a montar seu site assim que você confirma. Para você ficar tranquilo, tem a garantia: se não ficar como combinado, devolvo seu dinheiro em até 7 dias.</p></details>
   <details><summary>Quanto tempo demora para ficar pronto?</summary><p>Básico em até 24 horas, Completo em até 48 horas e Premium em até 3 dias, contando a partir do momento em que você me manda todas as informações.</p></details>
   <details><summary>Posso mudar preços e horários depois?</summary><p>Pode. Depois da entrega você tem 2 ajustes grátis. Depois deles, cada ajuste custa R$ 21 na promoção, ou você pode ter o suporte mensal.</p></details>
-</div></section>
+</div></div></section>
 
-<section class="band final"><div class="in">
+<section class="band final"><div class="in rv">
+  <span class="eyebrow">Vamos começar?</span>
   <h2 class="sec-h">Bora colocar seu negócio para agendar sozinho?</h2>
   <p>Promoção de final de ano com 30% OFF por tempo limitado.</p>
-  <div class="btns"><a class="cta y js-wa">Chamar no WhatsApp</a><a class="cta o" href="#demos">Ver as demos</a></div>
+  <div class="btns"><a class="cta y js-wa">Chamar no WhatsApp <svg class="i"><use href="#i-arrow"/></svg></a><a class="cta o" href="#demos">Ver as demos</a></div>
   <p style="font-size:15px;margin-top:18px">WhatsApp: (42) 98426-4786</p>
 </div></section>
 
@@ -264,5 +413,24 @@ document.querySelectorAll('.js-wa').forEach(a => {
   a.href = 'https://wa.me/' + VENDEDOR_WA + '?text=' + encodeURIComponent(msg);
   a.target = '_blank'; a.rel = 'noopener';
 });
+
+// "Qual plano é para mim?": destaca o plano e rola até ele
+const btns = document.querySelectorAll('.pick button');
+btns.forEach(b => b.addEventListener('click', () => {
+  btns.forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.plan').forEach(p => p.classList.remove('hl'));
+  const alvo = document.getElementById('p-' + b.dataset.for);
+  alvo.classList.add('hl');
+  alvo.scrollIntoView({behavior: 'smooth', block: 'center'});
+}));
+
+// Aparecer suave ao rolar (só se o navegador suportar)
+if ('IntersectionObserver' in window) {
+  document.documentElement.classList.add('js');
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); }
+  }), {rootMargin: '0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+}
 }
 </script>
