@@ -28,9 +28,7 @@ const PIX = {
 };
 const WHATSAPP = '5542984264786';  // seu WhatsApp para receber o comprovante
 const PLANOS = [
-  {id:'basico',   nome:'Básico',   valor:67.90},
-  {id:'completo', nome:'Completo', valor:49.90},
-  {id:'premium',  nome:'Premium',  valor:242.90}
+  {id:'completo', nome:'Completo', valor:49.90}
 ];
 /* Link pronto para um cliente (abre já com o valor certo):
    .../pagar/?plano=completo&cliente=LojARK
@@ -78,7 +76,7 @@ textarea{width:100%;height:84px;resize:none;border:1px solid var(--line);border-
   <div id="warn"></div>
 
   <div class="box" id="escolha">
-    <div class="lbl">Escolha o plano</div>
+    <div class="lbl">Plano</div>
     <div class="plans" id="plans"></div>
   </div>
 
@@ -133,7 +131,7 @@ if (livre > 0) {
   atual = {nome: q.get('desc') || 'Site', valor: livre};
   $('escolha').hidden = true;
 } else {
-  const ini = PLANOS.find(p => p.id === q.get('plano')) || PLANOS[1];
+  const ini = PLANOS.find(p => p.id === q.get('plano')) || PLANOS[0];
   $('plans').innerHTML = PLANOS.map(p => `<label><span><input type="radio" name="p" value="${p.id}" ${p===ini?'checked':''}>Plano ${p.nome}</span><span class="v">${brl(p.valor)}</span></label>`).join('');
   $('plans').onchange = e => {const p = PLANOS.find(x => x.id === e.target.value); atual = {nome: 'Plano ' + p.nome, valor: p.valor}; draw()};
   atual = {nome: 'Plano ' + ini.nome, valor: ini.valor};
