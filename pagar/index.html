@@ -38,84 +38,84 @@ const PLANOS = [
    ou valor livre: .../pagar/?valor=137.90&cliente=LojARK&desc=Site%20LojARK  */
 </script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f2f5fb,#0a0f1c);--ink:light-dark(#0b1630,#eef2fa);--soft:light-dark(#4a5670,#a9b4cc);--line:light-dark(#d9e1f0,#22304d);--green:#1e40af;--green2:light-dark(#1e40af,#7aa2ff);--deep:#0b1f44;--yellow:#ffffff;--yink:#0b1f44;--wa:#25d366;--card:light-dark(#ffffff,#111a2e)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fff;--ink:#0b1f44;--soft:#46546f;--line:#d5deee;--field:#8a9ab8;--sky:#e9f0ff;--green:#1e40af;--green2:#1e40af;--blue:#1e40af;--blue2:#1e40af;--deep:#0b1f44;--wa:#25d366;--card:#fff}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0}
+body{background:var(--sky);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0}
 h1,h2{font-family:Archivo,Inter,sans-serif;font-weight:900;letter-spacing:-.02em;line-height:1.08;margin:0}
-.nav{background:var(--deep);color:#fff;padding:14px max(16px,env(safe-area-inset-left,0px))}
-.nav a{font-family:Archivo;font-weight:900;font-size:20px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#fff}
-.nav i{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--yellow);color:var(--yink);font-style:normal;font-size:14px}
+.nav{background:#fff;border-bottom:1px solid var(--line);padding:15px max(20px,env(safe-area-inset-left,0px))}
+.nav a{font:900 21px Archivo,sans-serif;letter-spacing:-.02em;display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink)}
+.nav svg{width:30px;height:30px}
 main{max-width:520px;margin:0 auto;padding:24px 16px 48px}
 h1{font-size:clamp(28px,7vw,38px);margin-bottom:6px}
 .sub{color:var(--soft);margin:0 0 20px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:16px}
-.lbl{font-weight:700;font-size:14px;color:var(--soft);margin-bottom:8px}
+.box{background:var(--card);border:0;border-radius:20px;padding:20px;margin-bottom:16px}
+.lbl{display:block;font-weight:600;font-size:16px;margin:0 0 6px}#escolha:not([hidden])+.lbl{margin-top:18px}
 .plans{display:grid;gap:8px}
 .plans label{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;font-weight:600}
 .plans input{accent-color:var(--green);width:20px;height:20px;margin:0 8px 0 0}
-.plans label:has(input:checked){border-color:var(--green2);background:light-dark(#e6edfb,#16223f)}
-.plans .v{font-family:Archivo;font-weight:900}
-.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.total strong{font-family:Archivo;font-weight:900;font-size:40px;line-height:1;white-space:nowrap}
-.for{font-weight:600;margin-top:4px}
-.qr{background:#fff;border-radius:14px;padding:14px;width:min(260px,100%);margin:6px auto 14px}
+.plans label:has(input:checked){border-color:var(--green2);background:#e6edfb}
+.plans label>span:first-child{display:flex;align-items:center}
+.plans .v{white-space:nowrap;font-family:Archivo;font-weight:900}
+.total strong{display:block;font:900 46px/1 Archivo,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.for{font-weight:700;margin-top:8px}.who{color:var(--soft)}
+.qr{width:min(220px,100%);margin:14px auto 0}
 .qr svg{display:block;width:100%;height:auto}
-input.inp{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:16px Inter,sans-serif;background:var(--bg);color:var(--ink)}
-textarea{width:100%;height:84px;resize:none;border:1px solid var(--line);border-radius:12px;padding:10px;font:13px/1.4 ui-monospace,monospace;background:var(--bg);color:var(--ink);word-break:break-all}
+input.inp{width:100%;min-height:48px;border:1.5px solid var(--field);border-radius:12px;padding:10px 12px;font:16px Inter,sans-serif;background:var(--bg);color:var(--ink)}
+textarea{width:100%;height:62px;resize:none;border:1.5px solid var(--field);border-radius:12px;padding:10px;font:13px/1.4 ui-monospace,monospace;background:var(--bg);color:var(--ink);word-break:break-all}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:14px;font:700 17px Inter,sans-serif;text-decoration:none;cursor:pointer;margin-top:10px}
 .btn.y{background:var(--deep);color:#fff}
-.btn.wa{background:var(--wa);color:#062b14}
-.steps{margin:0;padding-left:20px;color:var(--soft)}
-.steps li{margin-bottom:6px}.steps b{color:var(--ink)}
-.warn{background:light-dark(#fff4cc,#3a3010);color:light-dark(#5a4300,#ffe08a);border-radius:12px;padding:12px 14px;font-weight:600;margin-bottom:16px}
+.cola .btn{background:var(--green)}
+.btn.wa{margin-top:0;background:var(--wa);color:#062b14}
+h2{font-size:22px;display:flex;align-items:center;gap:12px;margin-bottom:16px}
+h2 span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--deep);color:#fff;font-size:17px;flex:none}
+.tip{margin:0;color:var(--soft)}.tip b{color:var(--ink)}
+.pay{display:grid;gap:22px;margin-top:18px}
+.cola .btn{margin:0}.cola .tip{margin:12px 0}
+.scan{border-top:1.5px solid var(--line);padding-top:18px}
+.btn.o{border:2px solid var(--ink);color:var(--ink);margin-top:14px}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.warn{background:#fff4cc;color:#5a4300;border-radius:12px;padding:12px 14px;font-weight:600;margin-bottom:16px}
 .safe{font-size:14px;color:var(--soft);text-align:center}
 </style>
 
-<header class="nav"><a href="../"><i>✓</i>Agenda Fácil</a></header>
+<header class="nav"><a href="../"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#0b1f44"/><path d="m8.5 15.5 4.5 4.5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Agenda Fácil</a></header>
 <main>
   <h1>Pagamento do seu site</h1>
-  <p class="sub">Pague pelo Pix com o QR Code ou com o copia e cola. Depois é só me mandar o comprovante no WhatsApp.</p>
+  <p class="sub">São 4 passos rápidos. Depois disso eu começo a montar o seu site.</p>
   <div id="warn"></div>
 
-  <div class="box" id="escolha">
-    <div class="lbl">Plano</div>
-    <div class="plans" id="plans"></div>
-  </div>
-
   <div class="box">
-    <div class="lbl">Seu nome ou nome do seu negócio</div>
+    <h2><span>1</span>Confira o seu plano</h2>
+    <div id="escolha"><div class="plans" id="plans"></div></div>
+    <label class="lbl" for="cli">Seu nome ou nome do seu negócio</label>
     <input id="cli" class="inp" placeholder="Ex.: Barbearia do João" autocomplete="name">
   </div>
 
   <div class="box">
-    <div class="total"><span class="lbl" style="margin:0">Valor a pagar</span><strong id="valor">R$ 0,00</strong></div>
-    <div class="for" id="para"></div>
-  </div>
-
-  <div class="box" style="text-align:center">
-    <div class="lbl">Escaneie no app do seu banco</div>
-    <div class="qr" id="qr"></div>
-    <div class="lbl" style="text-align:left">Ou use o Pix copia e cola</div>
-    <textarea id="code" readonly></textarea>
-    <button class="btn y" id="copy">Copiar código Pix</button>
-    <p class="safe" id="quem"></p>
+    <h2><span>2</span>Pague no Pix</h2>
+    <div class="total"><strong id="valor">R$ 0,00</strong><div class="for" id="para"></div><div class="who" id="quem"></div></div>
+    <div class="pay">
+      <div class="cola">
+        <button class="btn y" id="copy">Copiar código Pix</button>
+        <p class="tip">Depois abra o app do seu banco, entre em <b>Pix copia e cola</b>, cole o código e confirme.</p>
+        <textarea id="code" readonly aria-label="Código Pix copia e cola"></textarea>
+      </div>
+      <div class="scan">
+        <p class="tip"><b>Está em outro aparelho?</b> Aponte a câmera do app do banco para o QR Code.</p>
+        <div class="qr" id="qr"></div>
+      </div>
+    </div>
   </div>
 
   <div class="box">
-    <div class="lbl">Como pagar</div>
-    <ol class="steps">
-      <li>Toque em <b>Copiar código Pix</b>.</li>
-      <li>Abra o app do seu banco, entre em <b>Pix</b> e depois em <b>Pix copia e cola</b>.</li>
-      <li>Cole o código, confira o valor e o nome e confirme.</li>
-      <li>Toque no botão verde abaixo e mande o <b>comprovante</b>.</li>
-    </ol>
+    <h2><span>3</span>Mande o comprovante</h2>
     <a class="btn wa" id="wa" target="_blank" rel="noopener">Enviar comprovante no WhatsApp</a>
   </div>
+
   <div class="box">
-    <div class="lbl">Depois de pagar</div>
-    <p style="margin:0 0 4px">Preencha a ficha do seu site: serviços, preços, horários, Pix e cores. Leva uns 5 minutos.</p>
-    <a class="btn y" href="../ficha/">Preencher a ficha do site</a>
+    <h2><span>4</span>Preencha a ficha do site</h2>
+    <p class="tip">Serviços, preços, horários, Pix e cores. Leva uns 5 minutos.</p>
+    <a class="btn o" href="../ficha/">Preencher a ficha</a>
   </div>
   <p class="safe">Garantia de 7 dias: se não gostar, devolvo seu dinheiro.</p>
 </main>
