@@ -288,7 +288,7 @@ footer .wrap{padding-block:22px 110px;display:flex;gap:16px;justify-content:spac
 <div class="mobbar"><span id="mobTotal">0 itens · R$ 0,00</span><button id="mobGo">Ver carrinho</button></div>
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="../../js/qrcode.js"></script>
 <script>
 {
 const C = CONFIG, AG = C.agenda || {}, AGENDA_URL = C.agendaUrl || '';
@@ -300,6 +300,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const brl = v => v.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
 const DOW = ['dom','seg','ter','qua','qui','sex','sáb'];
 const store = {get(k,d){try{return JSON.parse(localStorage.getItem(k)) ?? d}catch(e){return d}}, set(k,v){try{localStorage.setItem(k, JSON.stringify(v))}catch(e){}}};
+// Guarda por endereço: lojas no mesmo domínio não misturam horários
+const LOJA = location.pathname.replace(/index\.html$/, '') + ':';
 const byId = id => P.find(p => p.id === id);
 
 // ---------- tema e cores ----------
@@ -337,14 +339,17 @@ if (EX.rotulo) {
 const extraVal = () => $('cExtra') ? $('cExtra').value.trim() : '';
 
 // ---------- agenda ----------
-const blocked = new Set(store.get('blocked', []));
-const booked = new Set(store.get('booked', []));
+const blocked = new Set(AGENDA_URL ? [] : store.get(LOJA + 'blocked', []));
+const booked = new Set(AGENDA_URL ? [] : store.get(LOJA + 'booked', []));
 const cart = {};
-let owner = false, selDay = null, selSlot = null, selCat = -1, q = '', myRes = null, tick;
+let owner = false, selDay = null, selSlot = null, selCat = -1, q = '', myRes = null, enviando = false, tick;
 const today = new Date(); today.setHours(0,0,0,0);
-const days = Array.from({length: AG.diasParaFrente || 14}, (_, i) => {const d = new Date(today); d.setDate(d.getDate()+i+1); return d});
+// Começa hoje. AG.antecedenciaMin = minutos mínimos antes do horário (padrão 60)
+const days = Array.from({length: (AG.diasParaFrente || 14) + 1}, (_, i) => {const d = new Date(today); d.setDate(d.getDate()+i); return d});
 const key = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 let remote = {ocupados: new Set(), dias: new Set()}, ranking = (!AGENDA_URL && C.ranking && C.ranking.exemplo) || [];
+const passou = (dk, h) => new Date(`${dk}T${h}`) - Date.now() < (AG.antecedenciaMin ?? 60) * 6e4;
+const HORAS = Object.values(AG.horarios || {}).flat();
 const status = (dk, h) => (myRes && myRes.slot === dk+' '+h) ? 'free' : (booked.has(dk+' '+h) || remote.ocupados.has(dk+' '+h)) ? 'busy' : blocked.has(dk+' '+h) ? 'blocked' : 'free';
 const quandoTxt = s => {const [d,h] = s.split(' '); return `${new Date(d+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}, às ${h}`};
 
@@ -362,7 +367,7 @@ async function syncAgenda(){
 async function reservar(info){
   if (!AGENDA_URL) return {ok: true};
   try {const r = await fetch(AGENDA_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(info)}); return await r.json()}
-  catch(e) {return {ok: true, offline: true}}
+  catch(e) {return {ok: false, erro: 'rede'}}
 }
 
 // ---------- vitrine ----------
@@ -411,7 +416,7 @@ function renderGrid(){
 }
 function renderDays(){
   if (!USA_AGENDA) return;
-  const isOpen = d => (AG.diasAbertos || []).includes(d.getDay()) && !remote.dias.has(key(d));
+  const isOpen = d => (AG.diasAbertos || []).includes(d.getDay()) && !remote.dias.has(key(d)) && HORAS.some(h => !passou(key(d), h));
   if (!selDay) {const f = days.find(isOpen); selDay = f ? key(f) : null}
   $('days').innerHTML = days.map(d => {const k = key(d), open = isOpen(d); return `<button class="day" data-day="${k}" aria-pressed="${k === selDay}" ${open ? '' : 'disabled'}><small>${DOW[d.getDay()]}</small><b>${d.getDate()}</b><small>${open ? d.toLocaleDateString('pt-BR',{month:'short'}).replace('.','') : 'fechado'}</small></button>`}).join('');
 }
@@ -419,7 +424,7 @@ function renderSlots(){
   if (!USA_AGENDA) return;
   if (!selDay) {$('slots').innerHTML = '<p class="none">Nenhum dia disponível no momento.</p>'; return}
   $('slots').innerHTML = Object.entries(AG.horarios || {}).map(([per, hs]) => {
-    const b = hs.map(h => {const st = status(selDay, h); if (!owner && st === 'blocked') return ''; return `<button class="slot ${st === 'free' ? '' : st}" data-slot="${h}" aria-pressed="${selSlot === selDay+' '+h}" ${st === 'busy' ? 'disabled' : ''}>${h}</button>`}).join('');
+    const b = hs.map(h => {const st = status(selDay, h); if (passou(selDay, h)) return ''; if (!owner && st === 'blocked') return ''; return `<button class="slot ${st === 'free' ? '' : st}" data-slot="${h}" aria-pressed="${selSlot === selDay+' '+h}" ${st === 'busy' ? 'disabled' : ''}>${h}</button>`}).join('');
     return `<p class="period">${esc(per)}</p><div class="slots">${b || '<span class="none">Sem horários livres.</span>'}</div>`;
   }).join('');
 }
@@ -437,7 +442,7 @@ function renderCart(){
   }
   const name = $('cName').value.trim();
   const miss = !ids.length ? 'Adicione pelo menos um produto.' : (USA_AGENDA && !selSlot) ? 'Escolha um horário.' : !name ? `Preencha: ${(C.campoNome || 'seu nome').toLowerCase()}.` : '';
-  $('payBtn').disabled = !!miss; $('why').textContent = miss || 'Você paga pelo app do seu banco em segundos.';
+  $('payBtn').disabled = !!miss || enviando; $('why').textContent = enviando ? 'Registrando seu pedido...' : miss || 'Você paga pelo app do seu banco em segundos.';
   return {ids, tot};
 }
 function renderHall(){
@@ -463,21 +468,30 @@ function pixPayload(valor, txid){
   return p + crc16(p);
 }
 async function openPay(){
+  if (enviando) return;
+  if (USA_AGENDA && selSlot && !(myRes && myRes.slot === selSlot) && passou(...selSlot.split(' '))) {selSlot = null; selDay = null; renderDays(); renderSlots(); renderCart(); $('why').textContent = 'Esse horário já passou. Escolha outro.'; return}
   const {ids, tot} = renderCart();
   const slot = USA_AGENDA ? selSlot : '';
-  const again = myRes && myRes.slot === slot && myRes.tot === tot;
-  const txid = again ? myRes.txid : 'PED' + Date.now().toString(36).toUpperCase();
   const [rd, rh] = slot ? slot.split(' ') : ['', ''];
   const nome = $('cName').value.trim(), extra = extraVal();
-  if (!again) {
-    $('payBtn').disabled = true; $('why').textContent = 'Registrando seu pedido...';
-    const res = await reservar({pedido: txid, data: rd, hora: rh, cliente: nome, extra: extra, whatsapp: $('cPhone').value.trim(), hall: USA_RANK && $('cHall').checked, itens: ids.map(k => `${cart[k]}x ${byId(k).nome}`).join('; '), total: tot});
+  // O pedido mantém o mesmo número até ser concluído: se o cliente muda algo, a planilha atualiza a mesma linha
+  const novoTxid = () => 'PED' + (Date.now().toString(36) + Math.random().toString(36).slice(2, 6)).toUpperCase();
+  let txid = myRes ? myRes.txid : novoTxid();
+  const itens = ids.map(k => `${cart[k]}x ${byId(k).nome}`);
+  const info = {data: rd, hora: rh, cliente: nome, extra: extra, whatsapp: $('cPhone').value.trim(), hall: USA_RANK && $('cHall').checked, itens: itens.join('; '), total: tot};
+  const pedido = JSON.stringify(info);
+  if (!myRes || myRes.pedido !== pedido) {
+    enviando = true; renderCart();
+    let res = await reservar({pedido: txid, ...info});
+    if (res.erro === 'pedido_fechado') {myRes = null; txid = novoTxid(); res = await reservar({pedido: txid, ...info})}
+    enviando = false;
     if (!res.ok) {
-      if (res.erro === 'ocupado') {remote.ocupados.add(selSlot); selSlot = null; renderSlots(); renderCart(); $('why').textContent = 'Esse horário acabou de ser reservado por outra pessoa. Escolha outro.'; $('agenda').scrollIntoView({behavior:'smooth'})}
-      else {renderCart(); $('why').textContent = 'Não foi possível registrar agora. Verifique sua internet e tente de novo.'}
+      if (res.erro === 'ocupado') {remote.ocupados.add(slot); if (myRes && myRes.slot === slot) myRes.slot = ''; if (selSlot === slot) selSlot = null; renderSlots(); renderCart(); $('why').textContent = 'Esse horário acabou de ser reservado por outra pessoa. Escolha outro.'; $('agenda').scrollIntoView({behavior:'smooth'})}
+      else {if (!myRes) myRes = {slot, txid, pedido: ''}; else myRes.pedido = ''; renderCart(); $('why').textContent = 'Não foi possível registrar agora. Verifique sua internet e tente de novo.'}
       return;
     }
-    myRes = {slot, txid, tot}; if (slot) {booked.add(slot); store.set('booked', [...booked])}
+    if (myRes) booked.delete(myRes.slot);
+    myRes = {slot, txid, pedido}; if (slot && !AGENDA_URL) {booked.add(slot); store.set(LOJA + 'booked', [...booked])}
   }
   renderCart();
   const code = pixPayload(tot, txid);
@@ -493,7 +507,7 @@ async function openPay(){
   $('paid').onclick = () => {
     clearInterval(tick);
     const quando = slot ? quandoTxt(slot) : '';
-    const lista = ids.map(k => `${cart[k]}x ${byId(k).nome}`).join('\n');
+    const lista = itens.join('\n');
     let msg = `Olá! Fiz o pedido ${txid} e paguei ${brl(tot)} no Pix.\n${lista}\nNome: ${nome}` + (EX.rotulo ? `\n${EX.rotulo}: ${extra || '-'}` : '') + (quando ? `\n${PALAVRA}: ${quando}` : '') + `\n(segue o comprovante)`;
     if (DEMO) msg = `Olá! Testei a demonstração "${C.nome}" e quero uma loja assim para o meu negócio.`;
     $('dlgBody').innerHTML = `<div class="ok"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="40" fill="var(--pix)"/><path d="M26 43l11 11 21-23" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 style="margin:10px 0 6px">Pedido registrado</h2><p id="okMsg"></p><p class="why">A loja confere o Pix e confirma seu pedido. Envie o comprovante pelo WhatsApp para agilizar.</p><div class="btns"><a class="pay" id="wa" style="text-decoration:none" target="_blank" rel="noopener">Enviar comprovante no WhatsApp</a><button class="ghost" id="again">Fazer outro pedido</button></div>${C.whatsapp ? `<p class="why">WhatsApp da loja: +${esc(C.whatsapp)}</p>` : ''}</div>`;
@@ -514,7 +528,7 @@ document.addEventListener('click', e => {
   else if (b.dataset.dec) {cart[b.dataset.dec]--; if (cart[b.dataset.dec] <= 0) delete cart[b.dataset.dec]; renderGrid(); renderCart()}
   else if (b.dataset.day) {selDay = b.dataset.day; renderDays(); renderSlots()}
   else if (b.dataset.slot) {const k = selDay + ' ' + b.dataset.slot;
-    if (owner) {if (status(selDay, b.dataset.slot) === 'busy') return; blocked.has(k) ? blocked.delete(k) : blocked.add(k); store.set('blocked', [...blocked]); if (selSlot === k) selSlot = null}
+    if (owner) {if (status(selDay, b.dataset.slot) === 'busy') return; blocked.has(k) ? blocked.delete(k) : blocked.add(k); store.set(LOJA + 'blocked', [...blocked]); if (selSlot === k) selSlot = null}
     else selSlot = selSlot === k ? null : k;
     renderSlots(); renderCart()}
 });

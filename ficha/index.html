@@ -207,7 +207,7 @@ function load(){
   $('tipoOutro').hidden = $('tipo').value !== 'Outro';
 }
 load();
-$('f').addEventListener('input', () => {save(); if ($('erro').innerHTML) valida()}); $('f').addEventListener('change', save);
+$('f').addEventListener('input', () => {save(); if ($('erro').innerHTML) valida(false)}); $('f').addEventListener('change', save);
 
 function texto(){
   const s = estado(), L = [];
@@ -245,11 +245,12 @@ function texto(){
   L.push('*6. Observações*', v('obs') || '-');
   return L.join('\n');
 }
-function valida(){
-  const falta = [['negocio','nome do negócio'],['resp','seu nome'],['zap','WhatsApp do negócio']].filter(([id]) => !$(id).value.trim());
+function valida(focar = true){
+  const falta = [['negocio','nome do negócio'],['resp','seu nome'],['zap','WhatsApp do negócio com DDD']].filter(([id]) => id === 'zap' ? $(id).value.replace(/\D/g,'').length < 10 : !$(id).value.trim());
   if (!falta.length) {$('erro').innerHTML = ''; return true}
   $('erro').innerHTML = '<div class="err">Falta preencher: ' + falta.map(x => x[1]).join(', ') + '.</div>';
-  $(falta[0][0]).focus(); return false;
+  if (focar) $(falta[0][0]).focus();
+  return false;
 }
 $('f').onsubmit = e => {
   e.preventDefault(); if (!valida()) return;
@@ -257,7 +258,8 @@ $('f').onsubmit = e => {
 };
 $('copiar').onclick = async () => {
   const t = texto();
-  try {await navigator.clipboard.writeText(t)} catch(e) {const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); document.execCommand('copy'); a.remove()}
-  $('copiar').textContent = 'Respostas copiadas ✓'; setTimeout(() => $('copiar').textContent = 'Copiar respostas', 2500);
+  let ok = true;
+  try {await navigator.clipboard.writeText(t)} catch(e) {const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); ok = document.execCommand('copy'); a.remove()}
+  $('copiar').textContent = ok ? 'Respostas copiadas ✓' : 'Não deu para copiar'; setTimeout(() => $('copiar').textContent = 'Copiar respostas', 2500);
 };
 </script>

@@ -120,7 +120,7 @@ textarea{width:100%;height:84px;resize:none;border:1px solid var(--line);border-
   <p class="safe">Garantia de 7 dias: se não gostar, devolvo seu dinheiro.</p>
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="../js/qrcode.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const q = new URLSearchParams(location.search);
@@ -134,17 +134,33 @@ function pixPayload(valor, txid){
   return p + crc16(p);
 }
 let atual = null;  // {nome, valor}
-const livre = parseFloat(String(q.get('valor') || '').replace(',', '.'));
+// Aceita 137.90, 137,90, 1.234,56 e "R$ 50,00"
+function lerValor(t){
+  let s = String(t || '').replace(/[^\d.,-]/g, '');
+  if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+  return /^\d+(\.\d+)?$/.test(s) ? Math.round(s * 100) / 100 : 0;
+}
+const livre = lerValor(q.get('valor'));
 if (livre > 0) {
   atual = {nome: q.get('desc') || 'Site', valor: livre};
   $('escolha').hidden = true;
 } else {
-  const ini = PLANOS.find(p => p.id === q.get('plano')) || PLANOS[0];
+  // Sem plano no link, nada vem marcado: assim ninguém paga o valor errado sem perceber
+  const pedido = ascii((q.get('plano') || '').trim()).toLowerCase();
+  const ini = PLANOS.find(p => p.id === (pedido === 'completo' ? 'basico' : pedido));  // "completo" = link antigo, mesmo valor do Básico
   $('plans').innerHTML = PLANOS.map(p => `<label><span><input type="radio" name="p" value="${p.id}" ${p===ini?'checked':''}>Plano ${p.nome}</span><span class="v">${brl(p.valor)}</span></label>`).join('');
   $('plans').onchange = e => {const p = PLANOS.find(x => x.id === e.target.value); atual = {nome: 'Plano ' + p.nome, valor: p.valor}; draw()};
-  atual = {nome: 'Plano ' + ini.nome, valor: ini.valor};
+  if (ini) atual = {nome: 'Plano ' + ini.nome, valor: ini.valor};
 }
+const caixaPix = $('code').closest('.box');
 function draw(){
+  caixaPix.style.display = atual ? '' : 'none';
+  if (!atual) {
+    $('valor').textContent = 'R$ 0,00'; $('para').textContent = 'Escolha o seu plano acima para ver o código Pix.';
+    $('wa').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Olá! Tenho uma dúvida sobre o pagamento do meu site.');
+    return;
+  }
   $('valor').textContent = brl(atual.valor);
   $('para').textContent = atual.nome + (cliente ? ' · ' + cliente : '');
   if (!PIX.chave.trim()) {$('warn').innerHTML = '<div class="warn">Página em configuração: falta colocar a chave Pix no topo do arquivo.</div>'; $('code').value = ''; $('qr').innerHTML = ''; return}
@@ -158,8 +174,9 @@ function draw(){
 }
 $('copy').onclick = async () => {
   const t = $('code'); if (!t.value) return;
-  try {await navigator.clipboard.writeText(t.value)} catch(e) {t.select(); document.execCommand('copy')}
-  $('copy').textContent = 'Código copiado ✓'; setTimeout(() => $('copy').textContent = 'Copiar código Pix', 2500);
+  let ok = true;
+  try {await navigator.clipboard.writeText(t.value)} catch(e) {t.focus(); t.select(); ok = document.execCommand('copy')}
+  $('copy').textContent = ok ? 'Código copiado ✓' : 'Segure o código acima e copie'; setTimeout(() => $('copy').textContent = 'Copiar código Pix', 2500);
 };
 $('cli').value = cliente;
 $('cli').oninput = e => {cliente = e.target.value.trim(); draw()};
