@@ -7,8 +7,8 @@
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Pagamento do seu site · Agenda Fácil">
 <meta property="og:description" content="Pague no Pix com QR Code ou copia e cola e mande o comprovante no WhatsApp.">
-<meta property="og:image" content="https://lojark.github.io/agendafacil/img/compartilhar-v2.jpg">
-<meta property="og:image:secure_url" content="https://lojark.github.io/agendafacil/img/compartilhar-v2.jpg">
+<meta property="og:image" content="https://lojark.github.io/agendafacil/img/compartilhar-v3.jpg">
+<meta property="og:image:secure_url" content="https://lojark.github.io/agendafacil/img/compartilhar-v3.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -29,10 +29,12 @@ const PIX = {
 };
 const WHATSAPP = '5542984264786';  // seu WhatsApp para receber o comprovante
 const PLANOS = [
-  {id:'completo', nome:'Completo', valor:49.90}
+  {id:'basico', nome:'Básico', valor:49.90},
+  {id:'premium', nome:'Premium', valor:99.90},
+  {id:'vitalicio', nome:'Vitalício', valor:249.90}
 ];
 /* Link pronto para um cliente (abre já com o valor certo):
-   .../pagar/?plano=completo&cliente=LojARK
+   .../pagar/?plano=premium&cliente=LojARK
    ou valor livre: .../pagar/?valor=137.90&cliente=LojARK&desc=Site%20LojARK  */
 </script>
 <style>

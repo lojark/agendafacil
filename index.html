@@ -7,9 +7,9 @@
 <title>Agenda Fácil</title>
 <meta name="description" content="Site com agenda de horários e Pix para barbearia, manicure, lanchonete, loja de servidor de jogo e outros negócios. Pague uma vez, sem mensalidade.">
 <meta property="og:title" content="Seu cliente marca o horário e paga no Pix sozinho">
-<meta property="og:description" content="Site completo com agenda e Pix: de R$ 197 por R$ 49,90. Para barbearia, manicure, lanchonete e outros. Sem mensalidade.">
-<meta property="og:image" content="https://lojark.github.io/agendafacil/img/compartilhar-v2.jpg">
-<meta property="og:image:secure_url" content="https://lojark.github.io/agendafacil/img/compartilhar-v2.jpg">
+<meta property="og:description" content="Site com agenda e Pix a partir de R$ 49,90. Para barbearia, manicure, lanchonete e outros. Sem mensalidade.">
+<meta property="og:image" content="https://lojark.github.io/agendafacil/img/compartilhar-v3.jpg">
+<meta property="og:image:secure_url" content="https://lojark.github.io/agendafacil/img/compartilhar-v3.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -131,7 +131,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .pick button{font:inherit;font-size:15px;font-weight:600;cursor:pointer;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px}
 .pick button.on{background:var(--deep);border-color:var(--deep);color:#fff}
 .pick small{display:block;width:100%;color:var(--soft);font-size:14px;margin-bottom:2px}
-.plans{display:grid;grid-template-columns:minmax(0,440px);justify-content:center;gap:18px;align-items:stretch}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
 .plan{display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:22px;padding:26px 22px 22px;background:var(--card);box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s;position:relative}
 .plan.best{border:2.5px solid var(--green2)}
 .plan.hl{border-color:var(--green);box-shadow:0 0 0 4px rgba(30,64,175,.3),var(--shadow);transform:translateY(-4px)}
@@ -211,26 +211,37 @@ footer{padding-block:22px 96px;color:var(--soft);font-size:14px;text-align:cente
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 </svg>
 
-<a class="bar" href="#planos"><b>Promoção de final de ano:</b> 75% OFF no site completo · <u>ver preços</u></a>
+<a class="bar" href="#planos"><b>Seu site com agenda e Pix</b> a partir de R$ 49,90 · <u>ver preços</u></a>
 
-<header class="nav band"><a class="brand" href="#"><i>✓</i>Agenda Fácil</a><nav><a href="#demos">Demos</a><a href="#planos">Preço</a><a href="#duvidas">Dúvidas</a><a href="pagar/">Pagar</a><a class="mini js-wa">Quero o meu</a></nav></header>
+<header class="nav band"><a class="brand" href="#"><i>✓</i>Agenda Fácil</a><nav><a href="#demos">Demos</a><a href="#planos">Preços</a><a href="#duvidas">Dúvidas</a><a href="pagar/">Pagar</a><a class="mini js-wa">Quero o meu</a></nav></header>
 
 <section class="band" id="planos" style="background:var(--bg2)"><div class="in">
   <div class="rv">
-    <span class="eyebrow">Preço</span>
-    <h2 class="sec-h">Seu site completo</h2>
-    <p class="sub">Você paga uma vez só. Hospedagem grátis, sem mensalidade.</p>
+    <span class="eyebrow">Preços</span>
+    <h2 class="sec-h">Escolha o seu plano</h2>
+    <p class="sub">Você paga uma vez só. Hospedagem grátis, sem mensalidade. O que muda entre os planos é a ajuda do suporte.</p>
   </div>
   <div class="plans">
-    <div class="plan best" id="p-completo">
-      <span class="flag">Tudo incluído</span>
-      <h3>Completo</h3><div class="when"><svg class="i"><use href="#i-clock"/></svg>Pronto em até 48h</div>
-      <div class="price"><s>de R$ 197</s><strong>R$ 49<small>,90</small></strong><em>-75%</em></div>
-      <ul><li>Catálogo com seus serviços e preços</li><li>Carrinho e Pix com um clique</li><li>Botão do WhatsApp</li><li>Agenda de horários livres</li><li>Planilha de pedidos no seu Google</li><li>Bloqueio de horários e dias</li><li>Com sua logo, seu nome e suas cores</li></ul>
-      <a class="cta js-wa" data-plano="Completo">Quero o Completo</a><a class="pixlink" href="pagar/?plano=completo">Já combinei, pagar no Pix</a>
+    <div class="plan" id="p-basico">
+      <h3>Básico</h3><div class="when"><svg class="i"><use href="#i-clock"/></svg>Pronto em até 48h</div>
+      <div class="price"><strong>R$ 49<small>,90</small></strong></div>
+      <ul><li><b>2 ajudas do suporte</b></li><li>Catálogo com seus serviços e preços</li><li>Carrinho e Pix com um clique</li><li>Botão do WhatsApp</li><li>Agenda de horários livres</li><li>Planilha de pedidos no seu Google</li><li>Bloqueio de horários e dias</li><li>Com sua logo, seu nome e suas cores</li></ul>
+      <a class="cta js-wa" data-plano="Básico">Quero o Básico</a><a class="pixlink" href="pagar/?plano=basico">Já combinei, pagar no Pix</a>
+    </div>
+    <div class="plan" id="p-premium">
+      <h3>Premium</h3><div class="when"><svg class="i"><use href="#i-clock"/></svg>Pronto em até 48h</div>
+      <div class="price"><strong>R$ 99<small>,90</small></strong></div>
+      <ul><li><b>5 ajudas do suporte</b></li><li>Catálogo com seus serviços e preços</li><li>Carrinho e Pix com um clique</li><li>Botão do WhatsApp</li><li>Agenda de horários livres</li><li>Planilha de pedidos no seu Google</li><li>Bloqueio de horários e dias</li><li>Com sua logo, seu nome e suas cores</li></ul>
+      <a class="cta js-wa" data-plano="Premium">Quero o Premium</a><a class="pixlink" href="pagar/?plano=premium">Já combinei, pagar no Pix</a>
+    </div>
+    <div class="plan best" id="p-vitalicio">
+      <h3>Vitalício</h3><div class="when"><svg class="i"><use href="#i-clock"/></svg>Pronto em até 48h</div>
+      <div class="price"><strong>R$ 249<small>,90</small></strong></div>
+      <ul><li><b>Ajuda do suporte vitalícia</b></li><li>Catálogo com seus serviços e preços</li><li>Carrinho e Pix com um clique</li><li>Botão do WhatsApp</li><li>Agenda de horários livres</li><li>Planilha de pedidos no seu Google</li><li>Bloqueio de horários e dias</li><li>Com sua logo, seu nome e suas cores</li></ul>
+      <a class="cta js-wa" data-plano="Vitalício">Quero o Vitalício</a><a class="pixlink" href="pagar/?plano=vitalicio">Já combinei, pagar no Pix</a>
     </div>
   </div>
-  <p class="extras">Depois da compra, depois dos 2 ajustes grátis: manutenção avulsa por R$ 19,90 cada (troca de preço, horário, foto ou texto) ou plano mensal por R$ 39,90 por mês com 5 manutenções incluídas · endereço próprio (.com.br) sob consulta.</p>
+  <p class="extras">Ajuda do suporte é quando você me pede para trocar um preço, um horário, uma foto ou um texto. No Básico e no Premium, quando as ajudas incluídas acabam, cada nova ajuda custa R$ 19,90. No Vitalício você não paga por ajuda. Endereço próprio (.com.br) sob consulta.</p>
 </div></section>
 
 <section class="hero band"><div class="in">
@@ -338,7 +349,7 @@ footer{padding-block:22px 96px;color:var(--soft);font-size:14px;text-align:cente
 
 <section class="band safe"><div class="in">
   <div class="rv"><b>7 dias</b><h3>Garantia de devolução</h3><p>Se o site não ficar como combinado, você recebe seu dinheiro de volta em até 7 dias.</p></div>
-  <div class="rv"><b>2 ajustes</b><h3>Grátis depois da entrega</h3><p>Quer trocar um preço, um horário ou uma foto? Os 2 primeiros ajustes são por minha conta.</p></div>
+  <div class="rv"><b>Suporte</b><h3>Ajuda depois da entrega</h3><p>Quer trocar um preço, um horário ou uma foto? São 2 ajudas no Básico, 5 no Premium e suporte vitalício no Vitalício.</p></div>
   <div class="rv"><b>R$ 0</b><h3>De mensalidade</h3><p>O site fica no ar de graça. Você não paga hospedagem todo mês.</p></div>
 </div></section>
 
@@ -353,7 +364,7 @@ footer{padding-block:22px 96px;color:var(--soft);font-size:14px;text-align:cente
     <li class="rv"><b>Pague no Pix</b>O pagamento é feito antes, com garantia de 7 dias, na <a href="pagar/">página de pagamento</a>.</li>
     <li class="rv"><b>Mande seus dados</b>Serviços, preços, horários, logo e chave Pix.</li>
     <li class="rv"><b>Receba seu link</b>Em até 48h.</li>
-    <li class="rv"><b>Peça ajustes</b>Os 2 primeiros são grátis. Depois é só divulgar.</li>
+    <li class="rv"><b>Peça ajuda</b>Use as ajudas do seu plano quando precisar. Agora é só divulgar.</li>
   </ol>
 </div></section>
 
@@ -363,7 +374,7 @@ footer{padding-block:22px 96px;color:var(--soft);font-size:14px;text-align:cente
     <h2 class="sec-h">Perguntas frequentes</h2>
     <p class="sub">Toque na pergunta para ver a resposta.</p>
   </div>
-  <details><summary>Tem mensalidade?</summary><p>Não. Você paga uma vez só. O site fica hospedado de graça. Se precisar de manutenção depois, cada uma custa só R$ 19,90, ou você pode ter o plano mensal de R$ 39,90 com 5 manutenções por mês, que é opcional.</p></details>
+  <details><summary>Tem mensalidade?</summary><p>Não. Você paga uma vez só. O site fica hospedado de graça. No Básico e no Premium, se as ajudas do suporte acabarem, cada nova ajuda custa R$ 19,90, e você só paga quando pedir.</p></details>
   <details><summary>Onde o meu site fica? O que é o GitHub?</summary><p>Seu site fica no GitHub, um serviço da Microsoft usado por milhões de empresas para guardar e publicar sites. Ele mantém o site no ar 24 horas, é seguro e é gratuito. Você não precisa mexer nele: eu cuido da parte técnica e você só usa o link e a planilha.</p></details>
   <details><summary>Como eu recebo os pagamentos?</summary><p>Pelo Pix, direto na sua conta, com a sua chave. Não tem intermediário nem taxa por venda. O cliente paga pelo QR Code ou copia e cola, manda o comprovante no seu WhatsApp e você confirma no app do banco.</p></details>
   <details><summary>Onde eu vejo os agendamentos?</summary><p>Numa planilha do Google na sua própria conta, que abre no celular. Cada pedido vira uma linha com nome, serviço, dia, horário e valor. Para fechar um horário ou um dia inteiro, é só escrever na aba de bloqueios.</p></details>
@@ -372,13 +383,13 @@ footer{padding-block:22px 96px;color:var(--soft);font-size:14px;text-align:cente
   <details><summary>O meu cliente precisa baixar aplicativo ou criar conta?</summary><p>Não. Ele abre o link, escolhe o serviço e o horário, coloca o nome e paga. Leva menos de um minuto.</p></details>
   <details><summary>Por que o pagamento é antes?</summary><p>Porque eu começo a montar seu site assim que você confirma. Para você ficar tranquilo, tem a garantia: se não ficar como combinado, devolvo seu dinheiro em até 7 dias.</p></details>
   <details><summary>Quanto tempo demora para ficar pronto?</summary><p>Em até 48 horas, contando a partir do momento em que você me manda todas as informações.</p></details>
-  <details><summary>Posso mudar preços e horários depois?</summary><p>Pode. Depois da entrega você tem 2 ajustes grátis. Depois deles, cada manutenção custa R$ 19,90, ou você pode ter o plano mensal de R$ 39,90 por mês com 5 manutenções incluídas.</p></details>
+  <details><summary>Posso mudar preços e horários depois?</summary><p>Pode. É só pedir ajuda ao suporte. O Básico vem com 2 ajudas e o Premium com 5. Quando elas acabam, cada nova ajuda custa R$ 19,90. No Vitalício você não paga por ajuda.</p></details>
 </div></div></section>
 
 <section class="band final"><div class="in rv">
   <span class="eyebrow">Vamos começar?</span>
   <h2 class="sec-h">Bora colocar seu negócio para agendar sozinho?</h2>
-  <p>Promoção de final de ano: de R$ 197 por R$ 49,90, por tempo limitado.</p>
+  <p>Planos a partir de R$ 49,90. Você paga uma vez só, sem mensalidade.</p>
   <div class="btns"><a class="cta y js-wa">Chamar no WhatsApp <svg class="i"><use href="#i-arrow"/></svg></a><a class="cta o" href="#demos">Ver as demos</a></div>
   <p style="font-size:15px;margin-top:18px">WhatsApp: (42) 98426-4786</p>
 </div></section>
