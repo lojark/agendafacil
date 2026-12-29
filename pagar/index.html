@@ -117,7 +117,6 @@ h2 span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%
     <p class="tip">Serviços, preços, horários, Pix e cores. Leva uns 5 minutos.</p>
     <a class="btn o" href="../ficha/">Preencher a ficha</a>
   </div>
-  <p class="safe">Garantia de 7 dias: se não gostar, devolvo seu dinheiro.</p>
 </main>
 
 <script src="../js/qrcode.js"></script>
@@ -153,11 +152,11 @@ if (livre > 0) {
   $('plans').onchange = e => {const p = PLANOS.find(x => x.id === e.target.value); atual = {nome: 'Plano ' + p.nome, valor: p.valor}; draw()};
   if (ini) atual = {nome: 'Plano ' + ini.nome, valor: ini.valor};
 }
-const caixaPix = $('code').closest('.box');
+const caixaPix = $('code').closest('.pay');
 function draw(){
   caixaPix.style.display = atual ? '' : 'none';
   if (!atual) {
-    $('valor').textContent = 'R$ 0,00'; $('para').textContent = 'Escolha o seu plano acima para ver o código Pix.';
+    $('valor').textContent = 'R$ 0,00'; $('para').textContent = 'Escolha o seu plano para ver o código Pix.';
     $('wa').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Olá! Tenho uma dúvida sobre o pagamento do meu site.');
     return;
   }
@@ -167,7 +166,7 @@ function draw(){
   const txid = (ascii(cliente).replace(/ /g,'') || 'SITE').slice(0, 25);
   const code = pixPayload(atual.valor, txid);
   $('code').value = code;
-  try {const qr = qrcode(0,'M'); qr.addData(code); qr.make(); $('qr').innerHTML = qr.createSvgTag({cellSize:4, margin:0, scalable:true})} catch(e) {$('qr').innerHTML = '<p style="color:#333">Use o copia e cola abaixo.</p>'}
+  try {const qr = qrcode(0,'M'); qr.addData(code); qr.make(); $('qr').innerHTML = qr.createSvgTag({cellSize:4, margin:0, scalable:true})} catch(e) {$('qr').innerHTML = '<p style="color:#333">Use o código copia e cola acima.</p>'}
   $('quem').textContent = 'Quem recebe: ' + PIX.nome;
   const msg = `Olá! Paguei ${brl(atual.valor)} no Pix referente a ${atual.nome}${cliente ? ' (' + cliente + ')' : ''}. Segue o comprovante:`;
   $('wa').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
@@ -176,7 +175,7 @@ $('copy').onclick = async () => {
   const t = $('code'); if (!t.value) return;
   let ok = true;
   try {await navigator.clipboard.writeText(t.value)} catch(e) {t.focus(); t.select(); ok = document.execCommand('copy')}
-  $('copy').textContent = ok ? 'Código copiado ✓' : 'Segure o código acima e copie'; setTimeout(() => $('copy').textContent = 'Copiar código Pix', 2500);
+  $('copy').textContent = ok ? 'Código copiado ✓' : 'Segure o código abaixo e copie'; setTimeout(() => $('copy').textContent = 'Copiar código Pix', 2500);
 };
 $('cli').value = cliente;
 $('cli').oninput = e => {cliente = e.target.value.trim(); draw()};
